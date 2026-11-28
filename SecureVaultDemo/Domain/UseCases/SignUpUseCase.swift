@@ -11,10 +11,10 @@ protocol SignUpUseCaseProtocol{
 }
 
 struct SignUpUseCase: SignUpUseCaseProtocol {
-    private let repository: AuthenticationRepository
+    private let repository: AuthenticationRepositoryProtocol
     private let sessionManager: SessionManager
     
-    init(repository: AuthenticationRepository, sessionManager: SessionManager) {
+    init(repository: AuthenticationRepositoryProtocol, sessionManager: SessionManager) {
         self.repository = repository
         self.sessionManager = sessionManager
     }
