@@ -7,6 +7,7 @@
 
 import Foundation
 
+@MainActor
 enum AppCompositionRoot {
     static let sessionManager = SessionManager(keychainService: KeychainService() as KeychainServiceProtocol)
     static let repository = FirebaseAuthenticationRepository(httpClient: URLSessionHTTPClient())
