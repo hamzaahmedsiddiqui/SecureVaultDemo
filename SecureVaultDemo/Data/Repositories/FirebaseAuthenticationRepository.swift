@@ -1,6 +1,6 @@
 import Foundation
 
-struct FirebaseAuthenticationRepository: AuthenticationRepository {
+struct FirebaseAuthenticationRepository: AuthenticationRepositoryProtocol {
     
     private enum Endpoint: String {
         case signIn = "signInWithPassword"
