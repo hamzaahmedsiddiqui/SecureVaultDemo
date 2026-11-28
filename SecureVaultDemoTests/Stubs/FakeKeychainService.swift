@@ -10,8 +10,14 @@ import Foundation
 
 final class FakeKeychainService: KeychainServiceProtocol{
     private var storage: [String: String] = [:]
-    
-    func save(_ value: String, for key: SecureVaultDemo.KeychainKey.RawValue) throws {
+    var saveError: Error?
+    var deleteError: Error?
+
+
+    func save(_ value: String, for key: String) throws {
+        if let saveError {
+            throw saveError
+        }
         storage[key] = value
     }
     
@@ -20,6 +26,7 @@ final class FakeKeychainService: KeychainServiceProtocol{
     }
     
     func delete(for key: SecureVaultDemo.KeychainKey.RawValue) throws {
+        if let deleteError { throw deleteError }
         storage.removeValue(forKey: key)
     }  
 }
