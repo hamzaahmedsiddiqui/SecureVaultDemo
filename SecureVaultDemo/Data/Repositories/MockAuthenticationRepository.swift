@@ -7,7 +7,7 @@
 
 import Foundation
 
-struct MockAuthenticationRepository: AuthenticationRepository {
+struct MockAuthenticationRepository: AuthenticationRepositoryProtocol {
     func forgotPassword(email: String) async throws {
         try await Task.sleep(for: .seconds(1))
         // Intentionally no check on whether this email is a real account.
