@@ -13,9 +13,9 @@ protocol RestoreSessionUseCaseProtocol {
 struct RestoreSessionUseCase: RestoreSessionUseCaseProtocol{
     private let sessionManager: SessionManager
     private let biometricAuthenticator: BiometricAuthenticatorProtocol
-    private let biometricPreference: BiometricPreferenceStoring
+    private let biometricPreference: BiometricPreferenceStoringProtocol
     
-    init(sessionManager: SessionManager, biometricAuthenticator: BiometricAuthenticatorProtocol, biometricPreference: BiometricPreferenceStoring) {
+    init(sessionManager: SessionManager, biometricAuthenticator: BiometricAuthenticatorProtocol, biometricPreference: BiometricPreferenceStoringProtocol) {
         self.sessionManager = sessionManager
         self.biometricAuthenticator = biometricAuthenticator
         self.biometricPreference = biometricPreference
