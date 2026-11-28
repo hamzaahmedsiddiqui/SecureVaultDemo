@@ -9,10 +9,10 @@ protocol LoginUseCaseProtocol{
 }
 
 struct LoginUseCase: LoginUseCaseProtocol {
-    private let repository: AuthenticationRepository // -> repo protocol
+    private let repository: AuthenticationRepositoryProtocol // -> repo protocol
     private let sessionManager: SessionManager
     
-    init(repository: AuthenticationRepository, sessionManager: SessionManager) {
+    init(repository: AuthenticationRepositoryProtocol, sessionManager: SessionManager) {
         self.repository = repository
         self.sessionManager = sessionManager
     }
@@ -22,4 +22,5 @@ struct LoginUseCase: LoginUseCaseProtocol {
         try await sessionManager.start(with: session)
         return session
     }
+    
 }
