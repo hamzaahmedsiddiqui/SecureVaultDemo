@@ -8,7 +8,6 @@ import Testing
 import Foundation
 @testable import SecureVaultDemo
 
-
 struct SignUpUseCaseTests {
     private let repository = FakeAuthenticationRepository()
     private let keychainService = FakeKeychainService()
