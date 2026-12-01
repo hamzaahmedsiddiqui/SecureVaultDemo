@@ -29,3 +29,10 @@ jobs:
             -scheme SecureVaultDemo \
             -destination 'generic/platform=iOS Simulator' \
             CODE_SIGNING_ALLOWED=NO
+      - name: Test
+        run: |
+          xcodebuild test \
+            -project SecureVaultDemo.xcodeproj \
+            -scheme SecureVaultDemo \
+            -destination 'platform=iOS Simulator,name=iPhone 16,OS=18.0' \
+            CODE_SIGNING_ALLOWED=NO
