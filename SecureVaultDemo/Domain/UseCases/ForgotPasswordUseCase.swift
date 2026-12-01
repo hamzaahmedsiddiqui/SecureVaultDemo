@@ -10,9 +10,9 @@ protocol ForgotPasswordUseCaseProtocol{
 }
 
 struct ForgotPasswordUseCase: ForgotPasswordUseCaseProtocol {
-    private let repository: AuthenticationRepository
+    private let repository: AuthenticationRepositoryProtocol
     
-    init(repository: AuthenticationRepository) {
+    init(repository: AuthenticationRepositoryProtocol) {
         self.repository = repository
     }
 
