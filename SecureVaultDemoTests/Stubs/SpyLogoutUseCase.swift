@@ -7,7 +7,7 @@
 import Testing
 @testable import SecureVaultDemo
 
-final class MockLogoutUseCase: LogoutUseCaseProtocol {
+final class SpyLogoutUseCase: LogoutUseCaseProtocol {
     private(set) var executeCallCount = 0
     var errorToThrow: Error?
 
