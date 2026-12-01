@@ -14,7 +14,7 @@ struct DashboardViewModelTests {
 
     @Test("Successful logout: use case runs once, no error message, onLogout fires")
     func logout_whenUseCaseSucceeds() async {
-        let mockUseCase = MockLogoutUseCase()
+        let mockUseCase = SpyLogoutUseCase()
         var onLogoutCallCount = 0
         let sut = DashboardViewModel(logoutUseCase: mockUseCase, onLogout: { onLogoutCallCount += 1 })
 
@@ -28,7 +28,7 @@ struct DashboardViewModelTests {
     @Test("Failed logout: still signs the user out locally, and surfaces a message")
     func logout_whenUseCaseThrows() async {
         struct DummyError: Error {}
-        let mockUseCase = MockLogoutUseCase()
+        let mockUseCase = SpyLogoutUseCase()
         mockUseCase.errorToThrow = DummyError()
         var onLogoutCallCount = 0
         let sut = DashboardViewModel(logoutUseCase: mockUseCase, onLogout: { onLogoutCallCount += 1 })
